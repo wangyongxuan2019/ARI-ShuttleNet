@@ -1,0 +1,47 @@
+# Local environments and IDE files
+.idea/
+.vscode/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Data and generated training artifacts
+data/*
+!data/README.md
+model/
+paper_results/
+*.pt
+*.pth
+*.ckpt
+*.log
+*.out
+*.err
+
+# Manuscript and generated figures (kept outside the code release)
+paper/
+*.pdf
+*.png
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+
+# Legacy experiments and optional baselines not included in the public release
+LSTM/
+Transformer/
+fig*.py
+collect.py
+collect_ms.py
+eval_strata.py
+eval_stratified.py
+evaluate.py
+generator.py
+run.sh
+script_all.sh
+script_seed.sh
+script_single.sh

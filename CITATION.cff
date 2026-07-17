@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use ARI-ShuttleNet, please cite this repository and the ShuttleNet and ShuttleSet papers."
+title: "ARI-ShuttleNet: Alternating Role Interaction and Multimodal Landing Forecasting in Badminton"
+version: 0.1.0
+authors:
+  - family-names: Wang
+    given-names: Yongxuan
+    orcid: "https://orcid.org/0009-0003-4676-9018"
+  - family-names: Ji
+    given-names: Xusheng
+  - family-names: Zhang
+    given-names: Jun
+abstract: "A badminton singles next-stroke forecasting model with alternating actor-reactor interaction and multimodal landing heads."
+type: software
