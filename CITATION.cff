@@ -12,4 +12,5 @@ authors:
     given-names: Jun
 abstract: "A badminton singles next-stroke forecasting model with alternating actor-reactor interaction and multimodal landing heads."
 repository-code: "https://github.com/wangyongxuan2019/ARI-ShuttleNet"
+license: MIT
 type: software

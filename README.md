@@ -94,4 +94,4 @@ This implementation builds on the ShuttleNet task and baseline. Please cite the 
 
 ## License
 
-The release license and notices for reused ShuttleNet components will be added with the public GitHub release after checking the upstream terms. Until then, please do not redistribute the repository as a separately licensed package.
+This repository is released under the MIT License; see `LICENSE`. The `ShuttleNet/` directory contains components derived from the CoachAI-Projects ShuttleNet implementation and retains the upstream attribution to Wei-Yao Wang. See `THIRD_PARTY_NOTICE.md` for the corresponding paper and license information.
