@@ -92,7 +92,7 @@ baselines = {name: evaluate(name) for name in
              ['majority', 'markov1', 'markov2', 'markov2_striker', 'markov2_zone']}
 
 # Landing distributions for observable contexts only. A context is called
-# separated multimodal when its two most common cells each carry >=10% mass
+# separated multimodal when its two most common cells each carry >=15% mass
 # and their Manhattan distance is at least two cells.
 landing_table = defaultdict(Counter)
 for x in train:
@@ -110,7 +110,7 @@ for key, counts in landing_table.items():
     (a, ca), (b, cb) = top
     ax, ay = a % args.grid_x, a // args.grid_x
     bx, by = b % args.grid_x, b // args.grid_x
-    separated = (ca / total >= .10 and cb / total >= .10 and
+    separated = (ca / total >= .15 and cb / total >= .15 and
                  abs(ax - bx) + abs(ay - by) >= 2)
     if separated:
         multimodal += 1; multimodal_covered += total
@@ -124,7 +124,7 @@ result = {
              'maximum_target_index': args.max_target_index},
     'shot_baselines': baselines,
     'empirical_landing_multimodality': {
-        'definition': 'top two cells >=10% each and Manhattan separation >=2',
+        'definition': 'top two cells >=15% each and Manhattan separation >=2',
         'minimum_context_count': args.min_context_count,
         'eligible_contexts': eligible, 'multimodal_contexts': multimodal,
         'fraction_contexts': multimodal / eligible if eligible else 0,

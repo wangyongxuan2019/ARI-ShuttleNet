@@ -7,6 +7,14 @@ import math
 import torch
 import torch.nn as nn
 
+# cuDNN's fused RNN backward raises `RuntimeError: unordered_map::at` when we take
+# torch.autograd.grad w.r.t. only a subset of parameters with retain_graph=True
+# (as we do below to split shot vs. landing gradients). The native RNN kernel has
+# no such restriction and yields identical gradients, so disable cuDNN here. This
+# only affects RNN-based backbones (e.g. GenericShuttleNet's GRU); it is a no-op
+# for the attention-based ShuttleNet family. Cost is negligible (5 batches).
+torch.backends.cudnn.enabled = False
+
 from badmintoncleaner import prepare_dataset
 from model_factory import shuttle_model_classes
 from ShuttleNet.ShuttleNet_runner import Gaussian2D_loss

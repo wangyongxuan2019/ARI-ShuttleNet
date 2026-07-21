@@ -25,9 +25,11 @@ train_eval () {
     --num-workers "$WORKERS" --output-json "$eval_json" \
     2>&1 | tee "$OUT/logs/${label}_s${seed}.eval.log"
   if [[ "$seed" == "42" ]]; then
+    # Non-fatal: a diagnostics failure for one label must not abort the whole sweep.
     "$PY" gradient_diagnostics.py "$model" --batches 5 --num-workers "$WORKERS" \
       --output-json "$OUT/grad/${label}_s${seed}.json" \
-      2>&1 | tee "$OUT/logs/${label}_s${seed}.grad.log"
+      2>&1 | tee "$OUT/logs/${label}_s${seed}.grad.log" \
+      || echo "WARN: gradient_diagnostics failed for ${label}_s${seed}; continuing" >&2
   fi
 }
 
@@ -66,6 +68,19 @@ case "$stage" in
       train_eval interaction_mdn3 "$seed" --model_type InteractionShuttleNet \
         --area_head mdn --mdn_k 3 --use_pos 1 --area_loss_weight 0.5
       train_eval interaction_grid "$seed" --model_type InteractionShuttleNet \
+        --area_head gridoff --grid_x 8 --grid_y 6 --use_pos 1 --area_loss_weight 1
+    done
+    ;;
+  generic)
+    for seed in $SEEDS; do
+      # Experiment B: same-scale generic-module control. Identical wiring, inputs,
+      # heads and loss weights as the InteractionShuttleNet (architecture) stage, but
+      # the alternating role-interaction unit is swapped for a plain causal GRU.
+      train_eval generic_gaussian "$seed" --model_type GenericShuttleNet \
+        --area_head gaussian --use_pos 1 --area_loss_weight 0.5
+      train_eval generic_mdn3 "$seed" --model_type GenericShuttleNet \
+        --area_head mdn --mdn_k 3 --use_pos 1 --area_loss_weight 0.5
+      train_eval generic_grid "$seed" --model_type GenericShuttleNet \
         --area_head gridoff --grid_x 8 --grid_y 6 --use_pos 1 --area_loss_weight 1
     done
     ;;
@@ -112,7 +127,7 @@ case "$stage" in
       > "$OUT/summary.txt"
     ;;
   *)
-    echo "usage: $0 main|causal|causal_multiseed|full_clean|sensitivity|architecture|architecture_controls|collect" >&2
+    echo "usage: $0 main|causal|causal_multiseed|full_clean|sensitivity|architecture|generic|architecture_controls|collect" >&2
     exit 2
     ;;
 esac

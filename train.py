@@ -37,7 +37,7 @@ def get_argument():
     opt = argparse.ArgumentParser()
     opt.add_argument("--model_type",
                         type=str,
-                        choices=['ShuttleNet', 'InteractionShuttleNet'],
+                        choices=['ShuttleNet', 'InteractionShuttleNet', 'GenericShuttleNet'],
                         required=True,
                         help="publicly supported model type")
     opt.add_argument("--output_folder_name",
@@ -255,6 +255,16 @@ for train_dataloader, test_dataloader in zip(total_train, total_test):
         encoder.shot_embedding.weight = decoder.shotgen_decoder.shot_embedding.weight
         encoder.player_embedding.weight = decoder.shotgen_decoder.player_embedding.weight
         decoder.player_embedding.weight = decoder.shotgen_decoder.player_embedding.weight
+    elif model_type == 'GenericShuttleNet':
+        # 实验 B:同规模通用模块对照(与 InteractionShuttleNet 接线相同,只是内部换成通用 GRU)
+        from GenericShuttleNet import ShotGenEncoder, ShotGenPredictor
+        from ShuttleNet.ShuttleNet_runner import shotGen_trainer
+        encoder = ShotGenEncoder(config)
+        decoder = ShotGenPredictor(config)
+        encoder.area_embedding.weight = decoder.shotgen_decoder.area_embedding.weight
+        encoder.shot_embedding.weight = decoder.shotgen_decoder.shot_embedding.weight
+        encoder.player_embedding.weight = decoder.shotgen_decoder.player_embedding.weight
+        decoder.player_embedding.weight = decoder.shotgen_decoder.player_embedding.weight
     elif model_type == 'ours_rm_taa':
         from ours_rm_taa.shotGen import ShotGenEncoder, ShotGenPredictor
         from ours_rm_taa.shotGen_runner import shotGen_trainer
@@ -313,7 +323,7 @@ for train_dataloader, test_dataloader in zip(total_train, total_test):
         record_train_loss, record_val_loss = DNRI_trainer(k_fold_index, train_dataloader, test_dataloader, encoder, decoder, criterion, encoder_optimizer, decoder_optimizer, config=config, device=device)
     elif model_type == 'DMA_Nets':
         record_train_loss, record_val_loss = DMA_Nets_trainer(k_fold_index, train_dataloader, test_dataloader, encoder, decoder, criterion, encoder_optimizer, decoder_optimizer, config=config, device=device)
-    elif model_type in ('ShuttleNet', 'InteractionShuttleNet'):
+    elif model_type in ('ShuttleNet', 'InteractionShuttleNet', 'GenericShuttleNet'):
         record_train_loss, record_val_loss = shotGen_trainer(k_fold_index, train_dataloader, test_dataloader, encoder, decoder, criterion, encoder_optimizer, decoder_optimizer, config=config, device=device)
     elif model_type == 'ours_rm_taa':
         record_train_loss, record_val_loss = shotGen_trainer(k_fold_index, train_dataloader, test_dataloader, encoder, decoder, criterion, encoder_optimizer, decoder_optimizer, config=config, device=device)
